@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetEasy | Learn Networking Easily</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+  scroll-behavior:smooth;
+}
+
+:root{
+  --primary:#2563eb;
+  --secondary:#06b6d4;
+  --bg:#f5f7fb;
+  --card:#fff;
+  --text:#172033;
+  --muted:#64748b;
+  --border:#e2e8f0;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+body.dark{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#f8fafc;
+  --muted:#cbd5e1;
+  --border:#334155;
+}
+
+button{
+  cursor:pointer;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+}
+
+.nav{
+  max-width:1150px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:var(--primary);
+  font-size:25px;
+  font-weight:bold;
+}
+
+nav{
+  display:flex;
+  gap:18px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:bold;
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+
+.theme{
+  border:0;
+  background:none;
+  font-size:20px;
+}
+
+.hero{
+  min-height:570px;
+  padding:70px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+  color:white;
+  background:linear-gradient(135deg,#2563eb,#06b6d4);
+}
+
+.hero-content{
+  max-width:650px;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:30px;
+  background:rgba(255,255,255,.18);
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:55px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero h1 span{
+  display:block;
+}
+
+.hero p{
+  font-size:18px;
+  line-height:1.7;
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+}
+
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:13px 20px;
+  font-weight:bold;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:white;
+}
+
+.hero .btn-primary{
+  background:white;
+  color:var(--primary);
+}
+
+.btn-light{
+  background:white;
+  color:var(--primary);
+}
+
+.network{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  max-width:400px;
+}
+
+.device{
+  width:70px;
+  height:70px;
+  border-radius:16px;
+  background:rgba(255,255,255,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+}
+
+.line{
+  width:25px;
+  height:4px;
+  background:white;
+}
+
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:0 20px;
+}
+
+.section{
+  margin:80px auto;
+}
+
+.heading{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.heading small{
+  color:var(--primary);
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.heading h2{
+  font-size:35px;
+  margin:8px 0;
+}
+
+.heading p{
+  color:var(--muted);
+}
+
+.search{
+  margin:45px auto;
+  text-align:center;
+}
+
+.search input{
+  width:100%;
+  max-width:750px;
+  padding:15px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  font-size:16px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.icon{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:10px 0;
+}
+
+.card ul{
+  list-style:none;
+  line-height:2;
+  margin:12px 0;
+}
+
+.card button{
+  border:0;
+  background:var(--primary);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+}
+
+.badge-free{
+  display:inline-block;
+  background:#dcfce7;
+  color:#15803d;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.badge-premium{
+  display:inline-block;
+  background:#fef3c7;
+  color:#a16207;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.stat{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+}
+
+.stat b{
+  display:block;
+  color:var(--primary);
+  font-size:28px;
+}
+
+.stat span{
+  color:var(--muted);
+}
+
+.course-box{
+  max-width:850px;
+  margin:auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+}
+
+.lesson-number{
+  color:var(--primary);
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.lesson-box h3{
+  font-size:27px;
+  margin-bottom:15px;
+}
+
+.lesson-box p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.lesson-points{
+  margin:20px 0;
+  padding-left:20px;
+  line-height:2;
+}
+
+.lesson-actions{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.progress-track{
+  width:100%;
+  height:17px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin:18px 0;
+}
+
+.progress-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  transition:.5s;
+}
+
+.quiz{
+  max-width:800px;
+  margin:auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+}
+
+.quiz-top{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.option{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  text-align:left;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  border-radius:9px;
+}
+
+.option:hover{
+  border-color:var(--primary);
+}
+
+.correct{
+  background:#dcfce7!important;
+  border-color:#16a34a!important;
+  color:#166534!important;
+}
+
+.wrong{
+  background:#fee2e2!important;
+  border-color:#dc2626!important;
+  color:#991b1b!important;
+}
+
+.osi{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.layers{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.layers button{
+  padding:14px;
+  text-align:left;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.layers button:hover{
+  background:var(--primary);
+  color:white;
+}
+
+.osi-info{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+}
+
+.layer-circle{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.osi-info p{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.lab{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+}
+
+.lab-network{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:30px 0;
+}
+
+.lab-device{
+  padding:18px;
+  border-radius:12px;
+  background:#eff6ff;
+  color:#1d4ed8;
+  font-weight:bold;
+}
+
+.dark .lab-device{
+  background:#172554;
+  color:#bfdbfe;
+}
+
+.certificate{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  background:var(--card);
+  border:4px solid var(--primary);
+  border-radius:20px;
+  padding:40px;
+}
+
+.certificate p{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+footer{
+  background:#0f172a;
+  color:white;
+  padding:45px 20px;
+  text-align:center;
+}
+
+footer a{
+  color:white;
+  text-decoration:none;
+  margin:10px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal-content{
+  position:relative;
+  max-width:550px;
+  width:100%;
+  background:var(--card);
+  color:var(--text);
+  padding:30px;
+  border-radius:18px;
+}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  border:0;
+  background:none;
+  color:var(--text);
+  font-size:27px;
+}
+
+@media(max-width:900px){
+
+  nav{
+    display:none;
+  }
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .osi{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:550px){
+
+  .hero{
+    padding:55px 20px;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .actions{
+    flex-direction:column;
+  }
+
+  .dashboard{
+    grid-template-columns:1fr;
+  }
+
+  .heading h2{
+    font-size:28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+
+<div class="logo">🌐 NetEasy</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#lessons">Lessons</a>
+<a href="#quiz">Quiz</a>
+<a href="#lab">Lab</a>
+</nav>
+
+<button class="theme" onclick="toggleTheme()" id="themeBtn">
+🌙
+</button>
+
+</div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="badge">
+SMART NETWORKING LEARNING PLATFORM
+</div>
+
+<h1>
+Learn Networking
+<span>Without Confusion.</span>
+</h1>
+
+<p>
+Learn computer networking using simple explanations,
+interactive lessons, quizzes and practical examples.
+</p>
+
+<div class="actions">
+
+<button class="btn btn-primary"
+onclick="scrollToSection('lessons')">
+Start Learning →
+</button>
+
+<button class="btn btn-light"
+onclick="scrollToSection('lab')">
+Try Lab
+</button>
+
+</div>
+
+</div>
+
+<div class="network">
+
+<div class="device">💻</div>
+<div class="line"></div>
+<div class="device">🔀</div>
+<div class="line"></div>
+<div class="device">📡</div>
+<div class="line"></div>
+<div class="device">☁️</div>
+
+</div>
+
+</section>
+
+
+<div class="container">
+
+
+<!-- SEARCH -->
+
+<section class="search">
+
+<h2>🔎 Find a Topic</h2>
+<br>
+
+<input
+id="searchInput"
+placeholder="Search IP, DNS, Router, TCP..."
+oninput="searchTopics()">
+
+<div id="searchResults"></div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>YOUR DASHBOARD</small>
+
+<h2>📊 Learning Progress</h2>
+
+<p>Your progress is saved on this device.</p>
+
+</div>
+
+<div class="dashboard">
+
+<div class="stat">
+<b id="progressStat">0%</b>
+<span>Course Progress</span>
+</div>
+
+<div class="stat">
+<b id="lessonStat">0</b>
+<span>Lessons Completed</span>
+</div>
+
+<div class="stat">
+<b id="quizStat">0</b>
+<span>Best Quiz Score</span>
+</div>
+
+<div class="stat">
+<b id="statusStat">🌱</b>
+<span>Learning Status</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section class="section" id="courses">
+
+<div class="heading">
+
+<small>LEARNING PATH</small>
+
+<h2>📚 Courses</h2>
+
+<p>Start from basics and build your networking knowledge.</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="icon">🌱</div>
+
+<span class="badge-free">FREE</span>
+
+<h3>Networking Fundamentals</h3>
+
+<p>
+Learn the foundation of computer networking.
+</p>
+
+<ul>
+<li>✔ Network basics</li>
+<li>✔ LAN and WAN</li>
+<li>✔ Devices</li>
+<li>✔ Topologies</li>
+</ul>
+
+<button onclick="scrollToSection('lessons')">
+Start Course
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🌐</div>
+
+<span class="badge-free">FREE</span>
+
+<h3>Internet & Protocols</h3>
+
+<p>
+Understand how devices communicate on the Internet.
+</p>
+
+<ul>
+<li>✔ IP</li>
+<li>✔ DNS</li>
+<li>✔ TCP/UDP</li>
+<li>✔ HTTP/HTTPS</li>
+</ul>
+
+<button onclick="scrollToSection('lessons')">
+Learn
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">💎</div>
+
+<span class="badge-premium">PREMIUM</span>
+
+<h3>Advanced Networking</h3>
+
+<p>
+Advanced topics and practical learning can be added here.
+</p>
+
+<ul>
+<li>✔ Advanced concepts</li>
+<li>✔ Troubleshooting</li>
+<li>✔ Practice labs</li>
+<li>✔ Advanced quizzes</li>
+</ul>
+
+<button onclick="showInfo(
+'Premium Course',
+'This section is prepared for future premium content. Real payments should only be added using a secure backend and an appropriate payment provider.'
+)">
+View Details
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LESSON SYSTEM -->
+
+<section class="section" id="lessons">
+
+<div class="heading">
+
+<small>INTERACTIVE COURSE</small>
+
+<h2>📖 Networking Fundamentals</h2>
+
+<p>Complete each lesson and track your progress.</p>
+
+</div>
+
+<div class="course-box">
+
+<div class="lesson-number" id="lessonNumber">
+Lesson 1 of 10
+</div>
+
+<div class="lesson-box">
+
+<h3 id="lessonTitle"></h3>
+
+<p id="lessonDescription"></p>
+
+<ul class="lesson-points" id="lessonPoints"></ul>
+
+</div>
+
+<div class="progress-track">
+
+<div class="progress-fill" id="courseProgress"></div>
+
+</div>
+
+<div style="margin-bottom:20px;color:var(--muted)"
+id="lessonProgressText">
+0% completed
+</div>
+
+<div class="lesson-actions">
+
+<button class="btn"
+style="background:var(--border);color:var(--text)"
+onclick="previousLesson()">
+← Previous
+</button>
+
+<button class="btn btn-primary"
+onclick="nextLesson()">
+Next →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- OSI -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>INTERACTIVE</small>
+
+<h2>🧩 OSI Model</h2>
+
+<p>Click any layer.</p>
+
+</div>
+
+<div class="osi">
+
+<div class="layers">
+
+<button onclick="showLayer(7)">7 — Application</button>
+<button onclick="showLayer(6)">6 — Presentation</button>
+<button onclick="showLayer(5)">5 — Session</button>
+<button onclick="showLayer(4)">4 — Transport</button>
+<button onclick="showLayer(3)">3 — Network</button>
+<button onclick="showLayer(2)">2 — Data Link</button>
+<button onclick="showLayer(1)">1 — Physical</button>
+
+</div>
+
+<div class="osi-info">
+
+<div class="layer-circle" id="layerNumber">
+7
+</div>
+
+<h2 id="layerTitle">
+Application Layer
+</h2>
+
+<br>
+
+<p id="layerDescription">
+Provides network services to applications.
+</p>
+
+<br>
+
+<p>
+💡 Example:
+<span id="layerExample">
+Web browser and email applications.
+</span>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LAB -->
+
+<section class="section" id="lab">
+
+<div class="heading">
+
+<small>PRACTICAL LEARNING</small>
+
+<h2>🧪 Network Lab</h2>
+
+<p>See how data can travel through a simple network.</p>
+
+</div>
+
+<div class="lab">
+
+<div class="lab-network">
+
+<div class="lab-device">💻 PC</div>
+<div class="line"></div>
+<div class="lab-device">🔀 Switch</div>
+<div class="line"></div>
+<div class="lab-device">📡 Router</div>
+<div class="line"></div>
+<div class="lab-device">☁️ Internet</div>
+
+</div>
+
+<div style="text-align:center">
+
+<button class="btn btn-primary"
+onclick="runLab()">
+▶ Send Data
+</button>
+
+<p id="labStatus"
+style="margin-top:18px;color:var(--muted)">
+Ready to simulate.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<div class="heading">
+
+<small>TEST YOUR KNOWLEDGE</small>
+
+<h2>🧠 Random Networking Quiz</h2>
+
+<p>Every new quiz can have a different question order.</p>
+
+</div>
+
+<div class="quiz">
+
+<div class="quiz-top">
+
+<span id="questionNumber">
+Question 1
+</span>
+
+<span id="score">
+Score: 0
+</span>
+
+</div>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<button
+class="btn btn-primary"
+id="nextQuestion"
+style="display:none;margin-top:15px"
+onclick="nextQuizQuestion()">
+Next →
+</button>
+
+<button
+class="btn"
+id="restartQuiz"
+style="display:none;margin-top:15px;background:var(--border);color:var(--text)"
+onclick="startQuiz()">
+🔄 Try Again
+</button>
+
+</div>
+
+</section>
+
+
+<!-- CERTIFICATE -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>ACHIEVEMENT</small>
+
+<h2>🏆 Certificate</h2>
+
+</div>
+
+<div class="certificate">
+
+<div style="font-size:50px">🏆</div>
+
+<h2>NetEasy Learning Certificate</h2>
+
+<p>
+Complete the course to unlock your certificate status.
+</p>
+
+<br>
+
+<h3 id="certificateStatus">
+🔒 Locked
+</h3>
+
+<br>
+
+<button class="btn btn-primary"
+onclick="checkCertificate()">
+Check Status
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<footer>
+
+<h2>🌐 NetEasy</h2>
+
+<p style="margin:10px 0;color:#cbd5e1">
+Learn Networking. Understand Technology.
+</p>
+
+<div>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#lessons">Lessons</a>
+<a href="#quiz">Quiz</a>
+<a href="#lab">Lab</a>
+</div>
+
+<br>
+
+<small>© 2026 NetEasy Educational Project</small>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<button class="close" onclick="closeModal()">×</button>
+
+<h2 id="modalTitle"></h2>
+
+<br>
+
+<p id="modalText"></p>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+GENERAL
+========================= */
+
+function scrollToSection(id){
+
+  document.getElementById(id)
+  .scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+
+/* =========================
+DARK MODE
+========================= */
+
+function toggleTheme(){
+
+  document.body.classList.toggle("dark");
+
+  const dark =
+    document.body.classList.contains("dark");
+
+  localStorage.setItem(
+    "neteasyTheme",
+    dark ? "dark" : "light"
+  );
+
+  document.getElementById("themeBtn")
+  .innerText =
+    dark ? "☀️" : "🌙";
+}
+
+if(
+  localStorage.getItem("neteasyTheme")
+  === "dark"
+){
+
+  document.body.classList.add("dark");
+
+  document.getElementById("themeBtn")
+  .innerText="☀️";
+
+}
+
+
+/* =========================
+MODAL
+========================= */
+
+function showInfo(title,text){
+
+  document.getElementById("modalTitle")
+  .innerText=title;
+
+  document.getElementById("modalText")
+  .innerText=text;
+
+  document.getElementById("modal")
+  .style.display="flex";
+
+}
+
+function closeModal(){
+
+  document.getElementById("modal")
+  .style.display="none";
+
+}
+
+
+/* =========================
+LESSONS
+========================= */
+
+const lessons=[
+
+{
+title:"What is Computer Networking?",
+description:
+"Computer networking means connecting computers and devices so they can communicate and share information.",
+points:[
+"Devices can communicate with each other.",
+"Networks can share files and resources.",
+"The Internet is a huge network of networks."
+]
+},
+
+{
+title:"Types of Networks",
+description:
+"Networks can be classified according to their size and coverage area.",
+points:[
+"PAN — Personal Area Network",
+"LAN — Local Area Network",
+"MAN — Metropolitan Area Network",
+"WAN — Wide Area Network"
+]
+},
+
+{
+title:"Network Devices",
+description:
+"Different devices perform different jobs inside a network.",
+points:[
+"Switch connects devices in a LAN.",
+"Router connects different networks.",
+"Access Point provides wireless connectivity.",
+"Firewall helps control network traffic."
+]
+},
+
+{
+title:"Network Topology",
+description:
+"Topology describes how devices are arranged and connected.",
+points:[
+"Star topology uses a central device.",
+"Bus topology uses a common communication line.",
+"Ring topology forms a circular connection.",
+"Mesh topology provides multiple connections."
+]
+},
+
+{
+title:"IP Address",
+description:
+"An IP address identifies a device logically on a network.",
+points:[
+"IPv4 uses 32 bits.",
+"IPv6 uses 128 bits.",
+"Example IPv4: 192.168.1.10",
+"Devices need addressing to communicate."
+]
+},
+
+{
+title:"MAC Address",
+description:
+"A MAC address is associated with a network interface.",
+points:[
+"Usually represented in hexadecimal.",
+"Works at the Data Link layer.",
+"Used for local network communication.",
+"Switches use MAC addresses."
+]
+},
+
+{
+title:"DNS",
+description:
+"DNS translates human-friendly domain names into IP addresses.",
+points:[
+"Example: a domain name can map to an IP address.",
+"DNS makes websites easier to access.",
+"It works like an Internet directory."
+]
+},
+
+{
+title:"TCP and UDP",
+description:
+"TCP and UDP are important transport-layer protocols.",
+points:[
+"TCP focuses on reliable delivery.",
+"UDP has lower overhead.",
+"TCP establishes a connection.",
+"UDP is useful where speed is important."
+]
+},
+
+{
+title:"HTTP and HTTPS",
+description:
+"HTTP and HTTPS are protocols used for web communication.",
+points:[
+"HTTP is used for transferring web resources.",
+"HTTPS adds encryption through TLS.",
+"Browsers use these protocols to access websites."
+]
+},
+
+{
+title:"Network Security Basics",
+description:
+"Network security protects systems, devices and data from unwanted access.",
+points:[
+"Use strong passwords.",
+"Keep software updated.",
+"Use firewalls and security controls.",
+"Learn security concepts ethically and responsibly."
+]
+}
+
+];
+
+let currentLesson =
+Number(
+  localStorage.getItem("currentLesson") || 0
+);
+
+let completedLessons =
+Number(
+  localStorage.getItem("completedLessons") || 0
+);
+
+
+function showLesson(){
+
+  const lesson =
+    lessons[currentLesson];
+
+  document.getElementById("lessonNumber")
+  .innerText =
+    `Lesson ${currentLesson+1} of ${lessons.length}`;
+
+  document.getElementById("lessonTitle")
+  .innerText =
+    lesson.title;
+
+  document.getElementById("lessonDescription")
+  .innerText =
+    lesson.description;
+
+  document.getElementById("lessonPoints")
+  .innerHTML =
+    lesson.points
+    .map(x=>`<li>✔ ${x}</li>`)
+    .join("");
+
+  const percent =
+    Math.round(
+      (completedLessons /
+      lessons.length)*100
+    );
+
+  document.getElementById("courseProgress")
+  .style.width =
+    percent+"%";
+
+  document.getElementById("lessonProgressText")
+  .innerText =
+    percent+"% completed";
+
+  updateDashboard();
+
+}
+
+
+function nextLesson(){
+
+  if(
+    currentLesson+1 >
+    completedLessons
+  ){
+
+    completedLessons =
+      currentLesson+1;
+
+    if(
+      completedLessons >
+      lessons.length
+    ){
+      completedLessons =
+        lessons.length;
+    }
+
+  }
+
+  if(
+    currentLesson <
+    lessons.length-1
+  ){
+
+    currentLesson++;
+
+  }else{
+
+    showInfo(
+      "🎉 Course Completed",
+      "You have reached the end of the Networking Fundamentals course."
+    );
+
+  }
+
+  localStorage.setItem(
+    "currentLesson",
+    currentLesson
+  );
+
+  localStorage.setItem(
+    "completedLessons",
+    completedLessons
+  );
+
+  showLesson();
+
+}
+
+
+function previousLesson(){
+
+  if(currentLesson>0){
+
+    currentLesson--;
+
+    localStorage.setItem(
+      "currentLesson",
+      currentLesson
+    );
+
+    showLesson();
+
+  }
+
+}
+
+showLesson();
+
+
+/* =========================
+DASHBOARD
+========================= */
+
+function updateDashboard(){
+
+  const percent =
+    Math.round(
+      (completedLessons/
+      lessons.length)*100
+    );
+
+  document.getElementById("progressStat")
+  .innerText=percent+"%";
+
+  document.getElementById("lessonStat")
+  .innerText=
+    completedLessons;
+
+  const best =
+    Number(
+      localStorage.getItem("bestQuiz") || 0
+    );
+
+  document.getElementById("quizStat")
+  .innerText=
+    best+"/10";
+
+  document.getElementById("statusStat")
+  .innerText =
+    percent>=100
+    ? "🏆 Complete"
+    : percent>=50
+    ? "🔥 Active"
+    : "🌱 Starting";
+
+}
+
+updateDashboard();
+
+
+/* =========================
+OSI
+========================= */
+
+const osi={
+
+1:[
+"Physical Layer",
+"Transmits raw bits through physical media.",
+"Cables, signals and connectors."
+],
+
+2:[
+"Data Link Layer",
+"Handles frames and local network communication.",
+"MAC addresses and switches."
+],
+
+3:[
+"Network Layer",
+"Handles logical addressing and routing.",
+"IP addresses and routers."
+],
+
+4:[
+"Transport Layer",
+"Provides end-to-end communication.",
+"TCP and UDP."
+],
+
+5:[
+"Session Layer",
+"Manages communication sessions.",
+"Session management."
+],
+
+6:[
+"Presentation Layer",
+"Handles data representation, encryption and compression.",
+"Data formatting and encryption."
+],
+
+7:[
+"Application Layer",
+"Provides network services to applications.",
+"Web browsers and email."
+]
+
+};
+
+function showLayer(n){
+
+  document.getElementById("layerNumber")
+  .innerText=n;
+
+  document.getElementById("layerTitle")
+  .innerText=osi[n][0];
+
+  document.getElementById("layerDescription")
+  .innerText=osi[n][1];
+
+  document.getElementById("layerExample")
+  .innerText=osi[n][2];
+
+}
+
+
+/* =========================
+LAB
+========================= */
+
+function runLab(){
+
+  const status =
+    document.getElementById("labStatus");
+
+  status.innerText=
+    "📦 Preparing data packet...";
+
+  setTimeout(()=>{
+    status.innerText=
+      "💻 PC → 🔀 Switch";
+  },800);
+
+  setTimeout(()=>{
+    status.innerText=
+      "🔀 Switch → 📡 Router";
+  },1600);
+
+  setTimeout(()=>{
+    status.innerText=
+      "📡 Router → ☁️ Internet";
+  },2400);
+
+  setTimeout(()=>{
+    status.innerText=
+      "✅ Data successfully reached the Internet!";
+  },3200);
+
+}
+
+
+/* =========================
+QUIZ
+========================= */
+
+const questionBank=[
+
+{
+q:"Which device connects different networks?",
+o:["Switch","Router","Monitor","Keyboard"],
+a:"Router"
+},
+
+{
+q:"What does DNS do?",
+o:[
+"Provides electricity",
+"Converts domain names into IP addresses",
+"Connects monitors",
+"Creates files"
+],
+a:"Converts domain names into IP addresses"
+},
+
+{
+q:"How many layers are in the OSI model?",
+o:["5","6","7","8"],
+a:"7"
+},
+
+{
+q:"Which protocol is connection-oriented?",
+o:["UDP","TCP","IP","DNS"],
+a:"TCP"
+},
+
+{
+q:"Which device connects devices in a LAN?",
+o:["Switch","Router","Printer","Monitor"],
+a:"Switch"
+},
+
+{
+q:"What does LAN stand for?",
+o:[
+"Local Area Network",
+"Large Access Network",
+"Long Area Node",
+"Local Application Network"
+],
+a:"Local Area Network"
+},
+
+{
+q:"Which protocol automatically assigns IP addresses?",
+o:["DNS","DHCP","HTTP","FTP"],
+a:"DHCP"
+},
+
+{
+q:"Which address is associated with a network interface?",
+o:["MAC address","URL","Port","Domain"],
+a:"MAC address"
+},
+
+{
+q:"Which protocol is commonly used for secure web browsing?",
+o:["HTTP","HTTPS","FTP","SMTP"],
+a:"HTTPS"
+},
+
+{
+q:"What is the full form of IP?",
+o:[
+"Internet Protocol",
+"Internet Port",
+"Internal Process",
+"Internet Program"
+],
+a:"Internet Protocol"
+},
+
+{
+q:"Which transport protocol usually has lower overhead?",
+o:["TCP","UDP","HTTP","DNS"],
+a:"UDP"
+},
+
+{
+q:"Which layer uses IP addressing?",
+o:["Physical","Data Link","Network","Application"],
+a:"Network"
+},
+
+{
+q:"What does WAN stand for?",
+o:[
+"Wide Area Network",
+"Wireless Access Network",
+"Web Area Network",
+"Wide Application Node"
+],
+a:"Wide Area Network"
+},
+
+{
+q:"Which device filters network traffic for security?",
+o:["Firewall","Keyboard","Monitor","Printer"],
+a:"Firewall"
+},
+
+{
+q:"Which technology is commonly used for wireless LAN?",
+o:["Wi-Fi","HDMI","VGA","USB"],
+a:"Wi-Fi"
+},
+
+{
+q:"Which protocol is used to transfer web resources?",
+o:["HTTP","DHCP","ARP","SMTP"],
+a:"HTTP"
+},
+
+{
+q:"Which newer IP version provides a much larger address space?",
+o:["IPv4","IPv5","IPv6","IPv2"],
+a:"IPv6"
+},
+
+{
+q:"Which device forwards packets between networks?",
+o:["Router","Hub","Monitor","Keyboard"],
+a:"Router"
+},
+
+{
+q:"Which device can broadcast incoming data to all connected ports?",
+o:["Hub","Router","Firewall","Printer"],
+a:"Hub"
+},
+
+{
+q:"Which layer is responsible for physical transmission?",
+o:["Application","Transport","Network","Physical"],
+a:"Physical"
+}
+
+];
+
+let quizQuestions=[];
+let quizIndex=0;
+let quizScore=0;
+let quizAnswered=false;
+
+
+function shuffle(array){
+
+  const arr=[...array];
+
+  for(
+    let i=arr.length-1;
+    i>0;
+    i--
+  ){
+
+    const j=
+      Math.floor(
+        Math.random()*(i+1)
+      );
+
+    [
+      arr[i],
+      arr[j]
+    ]=[
+      arr[j],
+      arr[i]
+    ];
+
+  }
+
+  return arr;
+
+}
+
+
+function startQuiz(){
+
+  quizQuestions =
+    shuffle(questionBank)
+    .slice(0,10);
+
+  quizIndex=0;
+  quizScore=0;
+
+  document.getElementById("restartQuiz")
+  .style.display="none";
+
+  loadQuiz();
+
+}
+
+
+function loadQuiz(){
+
+  quizAnswered=false;
+
+  const q =
+    quizQuestions[quizIndex];
+
+  document.getElementById("questionNumber")
+  .innerText =
+    `Question ${quizIndex+1} / 10`;
+
+  document.getElementById("score")
+  .innerText =
+    `Score: ${quizScore}`;
+
+  document.getElementById("question")
+  .innerText=q.q;
+
+  const options =
+    shuffle(q.o);
+
+  const box =
+    document.getElementById("options");
+
+  box.innerHTML="";
+
+  options.forEach(option=>{
+
+    const btn =
+      document.createElement("button");
+
+    btn.className="option";
+
+    btn.innerText=option;
+
+    btn.onclick=()=>{
+      answerQuestion(btn,option);
+    };
+
+    box.appendChild(btn);
+
+  });
+
+  document.getElementById("nextQuestion")
+  .style.display="none";
+
+}
+
+
+function answerQuestion(button,answer){
+
+  if(quizAnswered)
+    return;
+
+  quizAnswered=true;
+
+  const correct =
+    quizQuestions[quizIndex].a;
+
+  const all =
+    document.querySelectorAll(".option");
+
+  if(answer===correct){
+
+    button.classList.add("correct");
+
+    quizScore++;
+
+  }else{
+
+    button.classList.add("wrong");
+
+    all.forEach(btn=>{
+
+      if(btn.innerText===correct){
+        btn.classList.add("correct");
+      }
+
+    });
+
+  }
+
+  document.getElementById("score")
+  .innerText=
+    `Score: ${quizScore}`;
+
+  document.getElementById("nextQuestion")
+  .style.display="inline-block";
+
+}
+
+
+function nextQuizQuestion(){
+
+  quizIndex++;
+
+  if(
+    quizIndex <
+    quizQuestions.length
+  ){
+
+    loadQuiz();
+
+  }else{
+
+    finishQuiz();
+
+  }
+
+}
+
+
+function finishQuiz(){
+
+  const oldBest =
+    Number(
+      localStorage.getItem("bestQuiz") || 0
+    );
+
+  if(quizScore>oldBest){
+
+    localStorage.setItem(
+      "bestQuiz",
+      quizScore
+    );
+
+  }
+
+  updateDashboard();
+
+  document.getElementById("questionNumber")
+  .innerText="Quiz Complete";
+
+  document.getElementById("question")
+  .innerText=
+    `🎉 Your Score: ${quizScore}/10`;
+
+  document.getElementById("options")
+  .innerHTML=
+    quizScore>=7
+    ? "<p>Excellent! You have a strong understanding of the basics.</p>"
+    : "<p>Keep learning and try the quiz again.</p>";
+
+  document.getElementById("nextQuestion")
+  .style.display="none";
+
+  document.getElementById("restartQuiz")
+  .style.display="inline-block";
+
+}
+
+startQuiz();
+
+
+/* =========================
+SEARCH
+========================= */
+
+const topics=[
+
+["IP Address","A logical address used to identify a device on a network."],
+["MAC Address","An address associated with a network interface."],
+["DNS","Translates domain names into IP addresses."],
+["DHCP","Automatically provides network configuration."],
+["Router","Forwards packets between different networks."],
+["Switch","Connects devices within a LAN."],
+["TCP","A reliable transport-layer protocol."],
+["UDP","A transport protocol with lower overhead."],
+["HTTP","A protocol used for web communication."],
+["HTTPS","HTTP protected using TLS encryption."],
+["Firewall","Controls network traffic according to security rules."],
+["OSI Model","A seven-layer model for understanding networking."]
+];
+
+
+function searchTopics(){
+
+  const value =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase()
+    .trim();
+
+  const box =
+    document.getElementById("searchResults");
+
+  if(!value){
+
+    box.innerHTML="";
+    return;
+
+  }
+
+  const results =
+    topics.filter(x=>
+      x[0].toLowerCase().includes(value)
+    );
+
+  if(!results.length){
+
+    box.innerHTML=
+      "<p style='color:var(--muted);margin-top:15px'>No topic found.</p>";
+
+    return;
+
+  }
+
+  box.innerHTML =
+    results.map(x=>`
+
+      <div class="card"
+      style="margin-top:12px;text-align:left">
+
+        <h3>${x[0]}</h3>
+
+        <p>${x[1]}</p>
+
+      </div>
+
+    `).join("");
+
+}
+
+
+/* =========================
+CERTIFICATE
+========================= */
+
+function checkCertificate(){
+
+  if(completedLessons>=lessons.length){
+
+    document.getElementById(
+      "certificateStatus"
+    ).innerText=
+      "🏆 Certificate Unlocked";
+
+    showInfo(
+      "🎉 Congratulations!",
+      "You completed all Networking Fundamentals lessons."
+    );
+
+  }else{
+
+    showInfo(
+      "🔒 Certificate Locked",
+      `Complete all ${lessons.length} lessons to unlock the certificate.`
+    );
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
